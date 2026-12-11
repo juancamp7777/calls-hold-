@@ -222,8 +222,9 @@ async def atender(update: Update, context: ContextTypes.DEFAULT_TYPE, texto: str
                 with open(ruta, "rb") as f:
                     await msg.reply_voice(f, caption=etiqueta or None)
             return
-        except Exception:
+        except Exception as e:
             log.exception("No se pudo generar la voz; respondo en texto")
+            await avisar_dueno(context, f"⚠️ No pude generar la nota de voz: {type(e).__name__}: {str(e)[:300]}")
     await msg.reply_text(texto_final)
 
 
@@ -261,8 +262,9 @@ async def on_voz(update: Update, context: ContextTypes.DEFAULT_TYPE):
         await archivo.download_to_drive(ruta)
         try:
             texto = voz.voz_a_texto(ruta)
-        except Exception:
+        except Exception as e:
             log.exception("Error transcribiendo")
+            await avisar_dueno(context, f"⚠️ No pude transcribir un audio: {type(e).__name__}: {str(e)[:300]}")
             await msg.reply_text("No pude escuchar bien el audio. ¿Me lo escribes, por favor?")
             return
     if not texto:
@@ -406,6 +408,25 @@ async def cmd_ocupado(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await update.message.reply_text("🔴 Modo ocupado: yo atiendo y te dejo los tickets. (/disponible para volver)")
 
 
+async def cmd_probarvoz(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    """Genera un audio de prueba con la voz configurada y muestra el error exacto si falla."""
+    if not es_dueno(update):
+        return
+    if not voz.disponible():
+        await update.message.reply_text("⚠️ No hay OPENAI_API_KEY configurada: la voz está apagada.")
+        return
+    await update.message.reply_text(f"🎙️ Probando voz '{voz.VOZ}' con {voz.MODELO_TEXTO_A_VOZ}…")
+    try:
+        with tempfile.TemporaryDirectory() as tmp:
+            ruta = os.path.join(tmp, "prueba.ogg")
+            voz.texto_a_voz("Holaaa, ¿cómo vas, pues? Así es como sueno ahora. ¿Te gusta?", ruta)
+            with open(ruta, "rb") as f:
+                await update.message.reply_voice(f, caption=f"Voz: {voz.VOZ} ✅")
+    except Exception as e:
+        log.exception("Falló /probarvoz")
+        await update.message.reply_text(f"❌ Falló la voz: {type(e).__name__}: {str(e)[:500]}")
+
+
 async def cmd_estado(update: Update, context: ContextTypes.DEFAULT_TYPE):
     if not es_dueno(update):
         return
@@ -481,6 +502,7 @@ def construir_app() -> Application:
         ("disponible", cmd_disponible),
         ("ocupado", cmd_ocupado),
         ("estado", cmd_estado),
+        ("probarvoz", cmd_probarvoz),
     ]:
         app.add_handler(CommandHandler(nombre, fn))
     app.add_handler(MessageHandler(filters.Regex(ATAJO), atajo_numero))
