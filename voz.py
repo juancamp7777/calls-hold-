@@ -6,6 +6,7 @@ Es opcional: sin OPENAI_API_KEY el asistente funciona solo con texto.
 """
 
 import os
+import re
 
 MODELO_VOZ_A_TEXTO = os.getenv("MODELO_VOZ_A_TEXTO", "whisper-1")
 MODELO_TEXTO_A_VOZ = os.getenv("MODELO_TEXTO_A_VOZ", "gpt-4o-mini-tts")
@@ -42,7 +43,16 @@ def voz_a_texto(ruta_audio: str) -> str:
     return r.text.strip()
 
 
+def _limpiar_para_voz(texto: str) -> str:
+    """Quita emojis, símbolos y formato para que la voz no se trabe ni cambie de tono."""
+    texto = re.sub(r"```.*?```", " ", texto, flags=re.S)
+    texto = re.sub(r"[*_`#>•]|—", " ", texto)
+    texto = "".join(c for c in texto if c.isalnum() or c.isspace() or c in ".,;:¿?¡!'\"()-%$")
+    return re.sub(r"\s+", " ", texto).strip()
+
+
 def texto_a_voz(texto: str, ruta_salida: str) -> None:
+    texto = _limpiar_para_voz(texto) or "Listo."
     """Genera un audio OGG/Opus (el formato de las notas de voz de Telegram)."""
     with _openai().audio.speech.with_streaming_response.create(
         model=MODELO_TEXTO_A_VOZ, voice=VOZ, input=texto, instructions=ESTILO_VOZ, response_format="opus"
