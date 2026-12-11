@@ -23,13 +23,14 @@ from fastapi.responses import PlainTextResponse, Response
 
 import cerebro
 import datos
+import voz
 
 log = logging.getLogger("llamadas")
 router = APIRouter()
 
 CANAL = "llamada"
 MODELO_VOZ_EN_VIVO = os.getenv("MODELO_VOZ_EN_VIVO", "gpt-realtime")
-VOZ = os.getenv("VOZ", "coral")
+VOZ = os.getenv("VOZ", "marin")
 TWILIO_AUTH_TOKEN = os.getenv("TWILIO_AUTH_TOKEN", "")
 MAX_MINUTOS = int(os.getenv("MAX_MINUTOS_LLAMADA", "10"))
 
@@ -113,7 +114,7 @@ async def audio(ws: WebSocket, secreto: str):
     quien = f"Llamada de {numero}"
     instrucciones = cerebro.instrucciones_llamada(
         config, quien, tipo_fijo, datos.tickets_de(CANAL, numero)
-    )
+    ) + f"\n\nForma de hablar (voz): {voz.ESTILO_VOZ}"
 
     url = f"wss://api.openai.com/v1/realtime?model={MODELO_VOZ_EN_VIVO}"
     clave = os.environ["OPENAI_API_KEY"].strip().strip('"')

@@ -9,13 +9,14 @@ import os
 
 MODELO_VOZ_A_TEXTO = os.getenv("MODELO_VOZ_A_TEXTO", "whisper-1")
 MODELO_TEXTO_A_VOZ = os.getenv("MODELO_TEXTO_A_VOZ", "gpt-4o-mini-tts")
-VOZ = os.getenv("VOZ", "coral")
+VOZ = os.getenv("VOZ", "marin")
 ESTILO_VOZ = os.getenv(
     "ESTILO_VOZ",
-    "Eres una mujer joven de Bogotá hablando por nota de voz con un compañero de trabajo. "
-    "Habla natural y relajado, como en una conversación real: ritmo ágil, entonación variada, "
-    "pausas cortas donde va una coma, sonrisa en la voz. Acento colombiano suave. "
-    "Nada de tono de locutor ni robótico.",
+    "Eres una mujer paisa de Medellín, de unos 27 años. Voz muy sensual y seductora: suave, melosa, "
+    "un poco susurrada y aireada, grave y envolvente, con picardía y una sonrisa coqueta en la voz. "
+    "Acento paisa marcado: alarga las vocales, cantadito, con el tono melódico típico de Medellín. "
+    "Habla lento y fluido, con respiraciones suaves y pausas, como si hablaras muy cerca del micrófono. "
+    "Nada de tono de locutora, nada robótico ni plano.",
 )
 
 _cliente = None
