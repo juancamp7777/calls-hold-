@@ -25,12 +25,12 @@ ESTILO_VOZ = os.getenv(
 )
 
 # ElevenLabs (opcional). Documentación: POST /v1/text-to-speech/{voice_id}, cabecera xi-api-key
-ELEVENLABS_VOICE_ID = os.getenv("ELEVENLABS_VOICE_ID", "").strip()
+ELEVENLABS_VOICE_ID = os.getenv("ELEVENLABS_VOICE_ID", "b2htR0pMe28pYwCY9gnP").strip()  # Sofía
 ELEVENLABS_MODELO = os.getenv("ELEVENLABS_MODELO", "eleven_multilingual_v2")
 # 0-1. Menos estabilidad = más emoción y variación; más "style" = más exagerado/expresivo
-EL_STABILITY = float(os.getenv("EL_STABILITY", "0.35"))
+EL_STABILITY = float(os.getenv("EL_STABILITY", "0.25"))
 EL_SIMILARITY = float(os.getenv("EL_SIMILARITY", "0.8"))
-EL_STYLE = float(os.getenv("EL_STYLE", "0.45"))
+EL_STYLE = float(os.getenv("EL_STYLE", "0.7"))
 EL_SPEED = float(os.getenv("EL_SPEED", "1.0"))
 
 _cliente = None
