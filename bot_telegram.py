@@ -415,13 +415,13 @@ async def cmd_probarvoz(update: Update, context: ContextTypes.DEFAULT_TYPE):
     if not voz.disponible():
         await update.message.reply_text("⚠️ No hay OPENAI_API_KEY configurada: la voz está apagada.")
         return
-    await update.message.reply_text(f"🎙️ Probando voz '{voz.VOZ}' con {voz.MODELO_TEXTO_A_VOZ}…")
+    await update.message.reply_text(f"🎙️ Probando voz: {voz.proveedor()}…")
     try:
         with tempfile.TemporaryDirectory() as tmp:
             ruta = os.path.join(tmp, "prueba.ogg")
             voz.texto_a_voz("Holaaa, ¿cómo vas, pues? Así es como sueno ahora. ¿Te gusta?", ruta)
             with open(ruta, "rb") as f:
-                await update.message.reply_voice(f, caption=f"Voz: {voz.VOZ} ✅")
+                await update.message.reply_voice(f, caption=f"Voz: {voz.proveedor()} ✅")
     except Exception as e:
         log.exception("Falló /probarvoz")
         await update.message.reply_text(f"❌ Falló la voz: {type(e).__name__}: {str(e)[:500]}")
