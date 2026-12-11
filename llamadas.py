@@ -30,7 +30,8 @@ router = APIRouter()
 
 CANAL = "llamada"
 MODELO_VOZ_EN_VIVO = os.getenv("MODELO_VOZ_EN_VIVO", "gpt-realtime")
-VOZ = os.getenv("VOZ", "marin")
+# VOZ_ASISTENTE (no "VOZ"): evita que una variable vieja en el hosting pise la voz elegida
+VOZ = os.getenv("VOZ_ASISTENTE", "marin")
 TWILIO_AUTH_TOKEN = os.getenv("TWILIO_AUTH_TOKEN", "")
 MAX_MINUTOS = int(os.getenv("MAX_MINUTOS_LLAMADA", "10"))
 

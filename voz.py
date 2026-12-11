@@ -9,7 +9,8 @@ import os
 
 MODELO_VOZ_A_TEXTO = os.getenv("MODELO_VOZ_A_TEXTO", "whisper-1")
 MODELO_TEXTO_A_VOZ = os.getenv("MODELO_TEXTO_A_VOZ", "gpt-4o-mini-tts")
-VOZ = os.getenv("VOZ", "marin")
+# VOZ_ASISTENTE (no "VOZ"): evita que una variable vieja en el hosting pise la voz elegida
+VOZ = os.getenv("VOZ_ASISTENTE", "marin")
 ESTILO_VOZ = os.getenv(
     "ESTILO_VOZ",
     "Eres una mujer paisa de Medellín, de unos 27 años. Voz muy sensual y seductora: suave, melosa, "
